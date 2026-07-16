@@ -1,0 +1,66 @@
+name: idea_board_mobile
+description: Idea Board — Flutter mobile client (parity rebuild of the web app).
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=3.6.2 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  clerk_flutter: ^0.0.16-beta
+  clerk_auth: ^0.0.16-beta
+  flutter_riverpod: ^2.5.1
+  dio: ^5.5.0
+  flutter_secure_storage: ^9.2.2
+  flutter_dotenv: ^5.1.0
+  shared_preferences: ^2.3.3
+  image_picker: ^1.1.2
+  # Pinned below 11.x — file_picker 11.0.0-11.0.2's AGP-version check
+  # (isAgp9OrAbove) skips applying its own Kotlin plugin on AGP 9+ even when
+  # this project has opted back into legacy (non-built-in) Kotlin via
+  # android/gradle.properties' android.builtInKotlin=false, leaving its
+  # Kotlin sources uncompiled ("cannot find symbol: class FilePickerPlugin").
+  # 10.3.10 predates that check and applies kotlin-android unconditionally,
+  # like every other native plugin in this project already does (10.3.11 is
+  # retracted on pub.dev). Revisit once a file_picker release respects
+  # android.builtInKotlin, or this repo migrates off the legacy-Kotlin
+  # escape hatch.
+  file_picker: 10.3.10
+  share_plus: ^12.0.2
+  url_launcher: ^6.3.0
+  # Pinned below 16.4.2 — that release (published 2026-07-13, one day before
+  # this pin) references `FirebasePlugin`, a symbol that doesn't actually
+  # exist in its own declared `firebase_core: ^4.12.0` dependency
+  # ("Type 'FirebasePlugin' not found" at compile time). 16.4.1 declares
+  # `firebase_core: ^4.11.0` and compiles cleanly. Revisit once a patched
+  # firebase_messaging release fixes this pairing.
+  firebase_core: 4.11.0
+  firebase_messaging: 16.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
+    - assets/images/trinos-logo.png
+
+# Generates android/app/src/main/res/mipmap-*/ic_launcher.png and
+# ios/Runner/Assets.xcassets/AppIcon.appiconset/* from the Trinos logo — run
+# `dart run flutter_launcher_icons` after changing image_path here.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/trinos-logo.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/trinos-logo.png"
+  # The source PNG has an alpha channel (transparent padding); Apple rejects
+  # App Store icons with alpha, so flatten it onto white for iOS only.
+  remove_alpha_ios: true

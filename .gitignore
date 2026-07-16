@@ -1,0 +1,45 @@
+.env
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+
+# JetBrains
+.idea/
+
+# Android
+**/android/.gradle
+**/android/.kotlin
+**/android/local.properties
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/**/GeneratedPluginRegistrant.java
+
+# iOS
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/Pods/
+**/ios/.symlinks/
+
+# JVM crash artifacts (e.g. from a Gradle/Kotlin compiler crash)
+hs_err_pid*.log
+replay_pid*.log
+
+# Claude Code local state (shared hooks/config would live in .claude/settings.json instead)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
